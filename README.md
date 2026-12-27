@@ -9,6 +9,13 @@ Which part of the target will the camera see as dimmest? Compare two simulated l
 3. Choose **Lock predictions**, then **Reveal results**. Open **Regional ranks** to explore the differences.
 4. Choose **Try the rebuild** to test a different arrangement.
 
+## Download PDFs
+
+Choose **Guidebook** or **Trial worksheet** at the top of the game or in **How to play**. You can also use these links.
+
+- [Illustrated guidebook · 10 pages](https://konlavachmengsuwan.github.io/soilrob-weak-corner/output/pdf/SoilRob-Guidebook.pdf) — Includes worked answers starting on page 6.
+- [Fillable trial worksheet · 1 page](https://konlavachmengsuwan.github.io/soilrob-weak-corner/output/pdf/Trial-worksheet.pdf) — Save a fresh copy for each round or print a blank sheet.
+
 ## Your records
 
 The game processes files in your browser. The logbook is saved in that browser profile. Use **Download record** or **Save resume file**, then **Logbook → Restore JSON** to move an entry between devices or between online and offline play.

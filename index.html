@@ -15,7 +15,7 @@ button,.inline{display:inline-flex;align-items:center;justify-content:center;gap
 button:hover{color:var(--white)}
 svg{flex-shrink:0;vertical-align:middle}
 button:disabled{cursor:default}
-button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.brand,.big-score,.letter,.triplet strong{font-family:Space,Inter,Arial,sans-serif}
 h1{font-size:clamp(34px,3.55vw,48px);font-weight:620;letter-spacing:-.054em;line-height:1.13}
@@ -42,7 +42,14 @@ nav .active{color:var(--lime)}
 nav .active:after{content:'';position:absolute;bottom:-1px;height:2px;background:var(--lime);left:0;right:0}
 #count:empty{display:none}
 #count{font-size:11px;background:#ffffff13;padding:1px 5px;border-radius:4px}
-.tools{margin-left:auto;font-size:13px}
+.downloads{display:flex;align-items:center;gap:21px}
+.downloads a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-size:13px;font-weight:560;letter-spacing:-.02em;color:var(--muted);text-decoration:none;white-space:nowrap;touch-action:manipulation}
+.downloads svg{color:var(--cyan);width:16px;height:16px}
+.downloads a:hover,.downloads a:focus-visible{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+.topline>.downloads{margin-left:auto}
+.tools{font-size:13px}
+.copy .downloads{gap:10px;flex-wrap:wrap;margin:8px 0 17px}
+.copy .downloads a{flex:auto;border:1px solid var(--line);border-radius:9px;padding:0 12px;color:var(--white);background:var(--panel2)}
 .tools .outline{min-height:36px;padding:0 13px;border-radius:9px}
 main{width:min(1080px,91.5%);margin:0 auto;padding:clamp(25px,4.7vh,46px) 0 34px}
 .intro,.legendrow,.decision,.note,.pl-head,.under,.outcome,.record,.dlghead,.mini-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -218,13 +225,21 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .decision{padding:16px 21px}
  .note{margin-top:12px}
 }
-@media(max-width:1010px){
+@media(max-width:1090px){
  .topline{gap:28px}.tools,nav{gap:18px}
+}
+@media(max-width:1010px){
  main{width:93%}.decision{gap:12px;padding:18px}
  .question h2{font-size:19px}.question p{font-size:12px}
  .options button{min-width:53px;padding:0 12px}.primary{padding:0 14px}
  .plates{gap:14px}.plate{padding:0 12px}.result{padding-bottom:14px}
  .tile{font-size:11px}.result .duo{gap:9px}
+}
+@media(max-width:975px){
+ .topline{display:grid;grid-template-columns:1fr auto;height:auto;gap:2px 18px;padding-top:10px;justify-items:start}
+ .tools{grid-area:1/2;justify-self:end}
+ nav{grid-area:2/1;height:44px}
+ .topline>.downloads{grid-area:2/2;gap:18px}
 }
 @media(max-width:860px){
  .decision{display:grid;grid-template-columns:1fr auto;gap:17px}
@@ -239,8 +254,8 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .record{flex-wrap:wrap}
 }
 @media(max-width:680px){
- .topline{width:91%;height:auto;min-height:90px;padding-top:12px;flex-wrap:wrap;justify-content:space-between;gap:5px 12px}
- nav{order:3;width:100%;height:43px;gap:23px}
+ .topline{width:91%;padding-top:12px;gap:5px 12px}
+ nav{height:43px;gap:18px}
  nav button{font-size:13px;padding:0}
  .tools .outline{font-size:12px;padding:0 11px;min-height:34px}
  .help{min-width:32px;min-height:39px}.tools{gap:8px}
@@ -286,6 +301,13 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  form>.duo{grid-template-columns:1fr}
  input,textarea,select{font-size:16px}
  .copy .duo{font-size:12px}
+}
+@media(max-width:570px){
+ nav{grid-column:1/-1}
+ .topline>.downloads{grid-area:3/1/4/-1;width:100%;justify-content:space-between;gap:4px;border-top:1px solid var(--line)}
+ .topline>.downloads a{flex:1;min-height:44px}
+ .topline>.downloads a+a{position:relative}
+ .topline>.downloads a+a:before{content:'';position:absolute;left:0;height:18px;border-left:1px solid var(--line)}
 }
 @media(max-width:410px){
  .result .duo{grid-template-columns:1fr}
@@ -501,6 +523,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <path d="m18 7 6 3.2-6 3.2-6-3.2z" fill="#121d1f"/>
     </svg>SoilRob</button>
   <nav aria-label="Main"><button data-act="home"><i data-icon="cross"></i>Challenge</button><button data-act="log"><i data-icon="book"></i>Logbook<span id="count"></span></button></nav>
+  <div class="downloads" role="group" aria-label="PDF downloads">
+    <a href="./output/pdf/SoilRob-Guidebook.pdf" download="SoilRob-Guidebook.pdf" target="_blank" rel="noopener" aria-label="Download guidebook (PDF, 10 pages)" title="Download the illustrated guidebook (PDF, 10 pages)"><i data-icon="down"></i>Guidebook</a>
+    <a href="./output/pdf/Trial-worksheet.pdf" download="Trial-worksheet.pdf" target="_blank" rel="noopener" aria-label="Download trial worksheet (fillable PDF)" title="Download the fillable trial worksheet (PDF)"><i data-icon="down"></i>Trial worksheet</a>
+  </div>
   <div class="tools"><button data-act="help" aria-label="How to play" class="help"><i data-icon="help"></i><span>How to play</span></button><button class="outline" data-act="import" aria-label="Import trial"><i data-icon="upload"></i>Import trial</button></div>
 </div></header>
 <main id="app"></main>
@@ -1011,6 +1037,8 @@ function popup(heading,body,wide=false){
 }
 function openHelp(){
   popup('How to play',`<div class="copy">
+    <h3>Download PDFs</h3>
+    ${$('.topline .downloads').outerHTML}
     <p>Use a FarmDroid light map to predict the response of a uniform target under two lamp layouts.</p>
     <ol><li><b>Pick one region per map.</b> Aim for the lowest average response. Purple means dimmer than the layout mean. A single dark pixel can be misleading. Switch on values to see the model’s regional means.</li>
     <li><b>Choose the more even layout.</b> A lower sample coefficient of variation (CV) means a more even pattern across the nine regions. Choose Tie for equal CVs.</li>

@@ -33,7 +33,7 @@ Use your own acquisition log for real recordings. The practice settings apply on
 
 Choose **Guidebook** or **Trial worksheet** at the top of the game or in **How to play**. You can also use these links.
 
-- [Illustrated guidebook · 10 pages](https://konlavachmengsuwan.github.io/soilrob-weak-corner/output/pdf/SoilRob-Guidebook.pdf) — Includes worked answers starting on page 6.
+- [Illustrated guidebook · 20 pages](https://konlavachmengsuwan.github.io/soilrob-weak-corner/output/pdf/SoilRob-Guidebook.pdf) — [Open the screenshot walkthrough on page 3](https://konlavachmengsuwan.github.io/soilrob-weak-corner/output/pdf/SoilRob-Guidebook.pdf#page=3). Example picks appear on page 6 and target results on page 9.
 - [Fillable trial worksheet · 1 page](https://konlavachmengsuwan.github.io/soilrob-weak-corner/output/pdf/Trial-worksheet.pdf) — Save a fresh copy for each round or print a blank sheet.
 
 ## Your records

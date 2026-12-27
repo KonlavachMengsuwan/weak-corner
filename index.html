@@ -233,9 +233,10 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .decision{padding:16px 21px}
  .note{margin-top:12px}
 }
-@media(max-width:1200px){
- .topline{gap:28px}.tools,nav{gap:18px}
- .topline>.downloads{gap:16px}
+@media(max-width:1340px){
+ .topline{gap:20px}.tools,nav{gap:14px}
+ .topline>.downloads{gap:14px}
+ nav button{font-size:13px}
 }
 @media(max-width:1010px){
  main{width:93%}.decision{gap:12px;padding:18px}
@@ -244,7 +245,7 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .plates{gap:14px}.plate{padding:0 12px}.result{padding-bottom:14px}
  .tile{font-size:11px}.result .duo{gap:9px}
 }
-@media(max-width:1120px){
+@media(max-width:1200px){
  .topline{display:grid;grid-template-columns:1fr auto;height:auto;gap:2px 18px;padding-top:10px;justify-items:start}
  .tools{grid-area:1/2;justify-self:end}
  nav{grid-area:2/1;height:44px}
@@ -311,7 +312,7 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  input,textarea,select{font-size:16px}
  .copy .duo{font-size:12px}
 }
-@media(max-width:710px){
+@media(max-width:830px){
  nav{grid-column:1/-1}
  .topline>.downloads{grid-area:3/1/4/-1;width:100%;justify-content:space-between;gap:4px;border-top:1px solid var(--line)}
  .topline>.downloads a{flex:1;min-height:44px;padding:4px}
@@ -326,6 +327,10 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .practice-row a{font-size:12px;min-height:44px;gap:4px}
 }
 @media(max-width:410px){
+ nav{gap:12px}
+ nav button{gap:4px;font-size:12px}
+ nav svg{width:15px}
+ #count{padding:1px 3px}
  .result .duo{grid-template-columns:1fr}
  .tile{font-size:13px}
  .decision{padding:14px}
@@ -336,6 +341,106 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Guided import and interpretation. Keep the controls in view while the lesson scrolls. */
+.tutorial-invite{display:flex;width:100%;gap:12px;padding:13px 15px;border-radius:12px;border:1px solid #3c5956;background:#172e2d;color:var(--cyan);white-space:normal;text-align:left;margin-bottom:18px}
+.tutorial-invite small{display:block;color:#cadad8;font-weight:450;font-size:13px}
+.tutorial-invite svg:last-child{margin-left:auto}
+.tutorial-invite.compact{font-size:13px;padding:9px 12px;margin:12px 0}
+#tutorial{max-width:min(804px,95vw);max-height:94dvh;overflow:hidden;--inset:28px;box-shadow:0 20px 80px #0006}
+#tutorial button{white-space:normal}
+.t-shell{display:flex;flex-direction:column;max-height:calc(94dvh - 2px)}
+.t-head,.t-bottom{flex:none;padding:15px var(--inset);background:#121c1e}
+.t-top,.t-brand,.t-bottom,.t-alt,.t-lock,.t-reference,.t-score,.t-actions,.t-vote,.t-maps h3{display:flex;align-items:center;gap:12px}
+.t-brand{gap:9px;font-weight:620;letter-spacing:-.02em}
+.t-brand svg,.t-kicker,.t-score,.t-lock{color:var(--lime)}
+.t-count,.t-info,.t-small,.t-alt,.t-back,.t-restart{font-size:13px;color:var(--muted)}
+.t-count{margin-right:auto}
+.t-top .close,.t-restart,.t-back{min-height:36px}
+.t-meter{display:flex;gap:5px;margin-top:12px}
+.t-meter i{height:4px;flex:1;background:var(--line);border-radius:4px}
+.t-meter .here{background:var(--cyan)}
+.t-meter .done{background:var(--lime)}
+.t-body{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:14px;padding:21px var(--inset) 24px;overflow-wrap:anywhere}
+.t-kicker{font-size:11px;font-weight:660;letter-spacing:.1em;text-transform:uppercase}
+#t-title{font-size:clamp(23px,3vw,30px);margin:4px 0 10px;outline:none}
+.t-body>p{color:#c6d3d5;line-height:1.55}
+.t-body p b,.t-reference b{color:var(--white)}
+.t-body>h3{margin:19px 0 8px;font-size:19px}
+.t-body .t-small{color:var(--muted);margin-top:12px}
+.t-rounds,.t-files,.t-maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.t-rounds{padding:5px;gap:4px;background:#0f191b;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+.t-rounds button{min-height:40px;border-radius:8px;font-size:14px}
+.t-rounds button[aria-pressed=true]{background:#2c4144;color:var(--white)}
+.t-files>div{background:var(--panel2);border:1px solid #38494d;padding:15px;border-radius:13px}
+.t-files a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:9px;background:#153432;border:1px solid #416963;color:var(--cyan);font-size:14px;font-weight:590;text-decoration:none;margin-bottom:13px}
+.t-files a:hover{color:var(--white);border-color:var(--cyan)}
+.t-alt,.t-reference,.t-vote,.t-bottom,.t-maps h3{justify-content:space-between}
+.t-alt{flex-wrap:wrap;gap:0 10px;border-bottom:1px solid var(--line);margin-top:12px;padding-bottom:10px}
+#tutorial .text-btn{color:var(--cyan);min-height:36px;font-weight:580}
+#tutorial .text-btn:hover{color:var(--white)}
+.t-lock,.t-score{margin-top:14px;font-weight:580;gap:8px}
+.t-reference,.t-feedback:not(:empty){border-radius:11px;padding:14px 16px;margin-top:15px;color:#cbe4e1;background:#17302f;line-height:1.6;font-size:13px}
+.t-reference{flex-wrap:wrap;gap:2px 8px}
+.t-maps h3{margin-bottom:8px}
+.t-maps h3 span{color:var(--cyan);font:500 12px Inter}
+.t-vote,.t-actions{flex-wrap:wrap;margin-top:18px}
+.t-bottom{border-top:1px solid var(--line)}
+.t-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:468px;margin:14px auto 0}
+.t-grid button,.t-options button{background:var(--panel2);border:1px solid #425457;border-radius:10px;min-height:54px;color:var(--white)}
+.t-grid span{font-size:12px;color:var(--muted)}
+.t-grid b{font-size:18px}
+.t-grid button:hover,.t-options button:hover{border-color:var(--cyan)}
+.t-options{display:grid;gap:8px;margin-top:12px}
+.t-options button{text-align:left;justify-content:flex-start;padding:12px 15px;min-height:46px;font-weight:500}
+.t-options button:before{content:'';flex:none;width:12px;height:12px;border-radius:50%;border:1px solid #91a2a3;margin-right:4px}
+.t-options button[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 3px var(--panel2)}
+#tutorial [data-t=answer][aria-pressed=true]{border-color:var(--amber);background:#ffbd7512;color:var(--amber)}
+#tutorial .t-body:has(.correct) [data-t=answer][aria-pressed=true]{border-color:var(--lime);background:#c0f56c12;color:var(--lime)}
+.t-feedback:not(.correct):not(:empty){background:#342c24;color:#ffdbaf}
+.t-table{margin-top:14px;table-layout:auto;font-size:15px}
+.t-table td{width:auto;padding:12px 0}
+.t-table th{color:#cbd6da}
+.t-table td:last-child,.t-table th:last-child{color:var(--cyan);font-weight:620}
+.t-review{border-bottom:1px solid var(--line);padding-bottom:10px}
+.t-review .plates{margin:10px 0;grid-template-columns:1fr}
+.t-review .result{background:#121c1e}
+.t-review .result .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){
+ #tutorial{--inset:17px;border-radius:15px}
+ .t-head,.t-bottom{padding-block:10px}
+ .t-body{padding-block:16px;font-size:13px}
+ .t-top,.t-brand,.t-bottom{gap:7px}
+ .t-meter{margin-top:8px}
+ .t-top .t-restart span{display:none}
+ .t-restart{width:32px}
+ .t-files,.t-maps{grid-template-columns:1fr;gap:12px}
+ .t-files>div{padding:10px 12px}
+ .t-files a{margin-bottom:8px}
+ .t-alt{padding-top:2px;padding-bottom:5px}
+ .t-maps .surface{max-width:376px;margin:auto}
+ .t-vote .options{width:100%}
+ .t-info{font-size:12px;line-height:1.35}
+ .t-bottom .primary{font-size:13px;padding:5px 12px;flex-shrink:0}
+ .t-table{font-size:13px}
+ .t-table td,.t-table th{padding:10px 2px}
+ .t-reference,.t-feedback:not(:empty){padding:12px}
+ .t-actions button{width:100%}
+}
+@media(max-width:440px){
+ #tutorial{--inset:13px}
+ .t-rounds button,.t-brand{font-size:13px}
+ .t-count,.t-back,.t-alt,.t-body .t-small{font-size:12px}
+ .t-brand{gap:5px}
+ .t-grid button{flex-direction:column;gap:0}
+ .t-bottom .primary{padding:5px 9px;font-size:12px;gap:5px}
+ .t-top .close{min-height:32px;width:32px}
+ .t-review .result .duo{grid-template-columns:1fr}
+ .t-review .result{padding-inline:9px}
+ .t-review table{font-size:11px}
+ .t-review .pl-head{flex-wrap:wrap;gap:6px}
+ .t-review .ranks th,.t-review .ranks td{font-size:10px}
+}
 </style>
 <!-- inter
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -538,7 +643,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <path d="M18 1 35 10 18 19 1 10Z" fill="currentColor"/><path d="M2 17 18 25.5 34 17M2 24 18 32.5 34 24" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/>
       <path d="m18 7 6 3.2-6 3.2-6-3.2z" fill="#121d1f"/>
     </svg>SoilRob</button>
-  <nav aria-label="Main"><button data-act="home"><i data-icon="cross"></i>Challenge</button><button data-act="log"><i data-icon="book"></i>Logbook<span id="count"></span></button></nav>
+  <nav aria-label="Main"><button data-act="home"><i data-icon="cross"></i>Challenge</button><button data-act="log"><i data-icon="book"></i>Logbook<span id="count"></span></button><button data-act="tutorial" aria-haspopup="dialog"><i data-icon="learn"></i>Tutorial</button></nav>
   <div class="downloads" role="group" aria-label="Practice downloads">
     <a href="./output/pdf/SoilRob-Guidebook.pdf" download="SoilRob-Guidebook.pdf" target="_blank" rel="noopener" aria-label="Download guidebook (PDF, 10 pages)" title="Download the illustrated guidebook (PDF, 10 pages)"><i data-icon="down"></i>Guidebook</a>
     <a href="./output/pdf/Trial-worksheet.pdf" download="Trial-worksheet.pdf" target="_blank" rel="noopener" aria-label="Download trial worksheet (fillable PDF)" title="Download the fillable trial worksheet (PDF)"><i data-icon="down"></i>Trial worksheet</a>
@@ -944,6 +1049,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 // Inline paths and a common light scale. Pixel interpolation is for display only.
 const paths={
+  learn:'M2 9l10-5 10 5-10 5L2 9Zm4 2v5q6 5 12 0v-5m4-2v7',
   cross:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M2 12h5m10 0h5M12 2v5m0 10v5 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
   book:'M5 19V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 8h6 M9 11h4',
   upload:'M4 15v4q0 2 2 2h12q2 0 2-2v-4M7 8l5-5 5 5M12 3v12',
@@ -1010,6 +1116,348 @@ function rig(g,k){
   <rect width="300" height="200" fill="#12191e"/><g stroke="#667775" stroke-dasharray="3 4"><path d="M100 0V200M200 0V200M0 66.67H300M0 133.33H300"/></g><path d="M150 92v16m-8-8h16" stroke="#c1d2c8"/><path d="M${(225+g.cx-g.sx/2)/1.5} ${(150-g.cy-g.sy/2)/1.5}h${g.sx/1.5}v${g.sy/1.5}h${-g.sx/1.5}Z" fill="none" stroke="#eac478"/>${marks}</svg>`;
 }
 
+// An isolated rehearsal. Real imports and this lesson share the CSV readers,
+// form controls, map renderer, scoring and export. No tutorial entry is stored.
+function createTutorial(shared){
+  'use strict';
+  const {setupFields,targetFields,fileField,readFile,esc,fmt,pc,label,ids,download,compCard}=shared;
+  const {letters,grid,checkPlan,loadTarget,assess,csv}=WeakEngine;
+  const dialog=document.createElement('dialog');
+  dialog.id='tutorial';
+  dialog.setAttribute('aria-labelledby','t-title');
+  const find=s=>dialog.querySelector(s);
+  const all=s=>[...dialog.querySelectorAll(s)];
+  const rounds=['First setup','Rebuild'];
+  const titles=['Import the two light maps','Describe the trial','Make three predictions',
+    'Add the target readings','Check the camera footprint','Find the weakest region',
+    'Compare uniformity','Read the regional ranks','Tutorial complete'];
+  const nextLabels=['Check grids','Open light maps','Lock predictions','Check targets',
+    'Compare with predictions','Compare uniformity','Explore ranks','View summary'];
+  const number=n=>String(n).padStart(2,'0');
+  // Keep the actual input nodes between steps. A browser cannot restore a file
+  // selection from a path, and the player should only have to choose it once.
+  let lesson,step,revision=0;
+  const example=()=>DEMO[lesson.round-1];
+  function start(round){
+    lesson={round,panels:new Map(),picks:{},answers:{},values:false};
+    go(1);
+  }
+  function open(){
+    if(dialog.open)return;
+    document.body.append(dialog);
+    if(!lesson)start(1);
+    dialog.showModal();
+    find('#t-title').focus({preventScroll:true});
+  }
+  function close(finished=false){
+    revision++;
+    dialog.close();
+    dialog.remove();
+    if(finished){lesson=null;dialog.replaceChildren();}
+    if(location.hash==='#tutorial'){
+      try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+    }
+  }
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  const action=(act,text,cls='outline',extra='')=>
+    `<button type="button" class="${cls}" data-t="${act}" ${extra}>${text}</button>`;
+  function header(){
+    return `<div class="t-head"><div class="t-top">
+      <span class="t-brand">${icon('learn',20)} CSV tutorial</span>
+      <span class="t-count">${step===9?'Complete':`Step ${step} of 8`}</span>
+      ${step>1&&step<9?action('restart',icon('redo',16)+'<span>Restart</span>','t-restart','aria-label="Restart tutorial" title="Restart this practice round"'):''}
+      ${action('close',icon('close',20),'close','aria-label="Close tutorial" title="Close and resume later in this tab"')}
+    </div><div class="t-meter" aria-hidden="true">${titles.slice(0,8).map((_,i)=>`<i class="${i+1<step?'done':i+1===step?'here':''}"></i>`).join('')}</div>
+    </div>`;
+  }
+  function footer(){
+    const end=step===9;
+    const back=[2,3,5,7,8,9].includes(step);
+    let status=step===1?'Practice only · No logbook entry':step===4?'Predictions locked':'';
+    return `<div class="t-bottom">${back?action('back',icon('back',16)+'Back','t-back'):`<span class="t-info">${status}</span>`}
+      ${end?action('finish','Finish '+icon('tick',17),'primary'):action('next',(step===3?icon('lock',16):'')+nextLabels[step-1]+(step===3?'':icon('arrow',17)),'primary')}
+    </div>`;
+  }
+  function go(n){
+    step=n;revision++;
+    dialog.dataset.step=n;
+    let panel=lesson.panels.get(n);
+    if(!panel){
+      panel=document.createElement('div');
+      panel.className='t-body';
+      const screens=[()=>files(false),setup,predict,()=>files(true),coverage,weakest,uniformity,ranks,summary];
+      panel.innerHTML=`<div class="t-kicker">${step===1?'Guided practice':number(lesson.round)+' · '+rounds[lesson.round-1]}${step>=6&&step<=8?' &nbsp; / &nbsp; Result check '+(step-5)+' of 3':''}</div>
+        <h2 tabindex="-1" id="t-title">${titles[n-1]}</h2>${screens[n-1]()}<div class="err" role="alert"></div>`;
+      lesson.panels.set(n,panel);
+    }
+    dialog.innerHTML=`<div class="t-shell">${header()}${footer()}</div>`;
+    find('.t-bottom').before(panel);
+    panel.scrollTop=0;
+    find('.err').textContent='';
+    if(step===3){
+      all('canvas').forEach((el,i)=>field(el,lesson.grids[i].picture));
+      updatePredictions();
+    }
+    if(step>=6&&step<=8)find('[data-t=next]').disabled=!lesson.answers[step];
+    if(dialog.open)find('#t-title').focus({preventScroll:true});
+  }
+  function files(targets){
+    const sample=example(), round=lesson.round;
+    const items=targets?sample.targets:sample.plan.grids;
+    const intro=targets?
+      `<p>Your picks are locked. In a regular import, choose <b>Add target files</b> now. Pair each fictional camera table with the light map for the same layout.</p>
+        <div class="t-lock">${icon('lock',16)} A · R${lesson.picks.A} &nbsp; / &nbsp; B · R${lesson.picks.B} &nbsp; / &nbsp; ${label(lesson.picks.even)}</div>`:
+      `<p>Practise <b>Import trial</b> with two lamp layouts, A and B. Each grid shows the light predicted by a computer model called the <b>digital twin</b>. Choose a round.</p>
+       <div class="t-rounds" role="group" aria-label="Practice round">${rounds.map((s,i)=>action('round',number(i+1)+' · '+s,'',`data-round="${i+1}" aria-pressed="${round===i+1}"`)).join('')}</div>`;
+    return intro+`<p>Download both ${targets?'target tables':'chamber grids'} below. Choose each saved CSV in its matching field. ${targets?'':'Keep the target files closed until your picks are locked.'}</p>
+      <div class="t-files">${items.map(({file},i)=>`<div>
+        <a download="${esc(file)}" href="./examples/${encodeURIComponent(file)}">${icon('down',17)}${esc(file)}</a>
+        ${fileField(letters[i],targets?'Target CSV':'Chamber grid')}</div>`).join('')}</div>
+      <div class="t-alt"><span>Prefer to practise without downloading?</span>
+        ${action('builtin','Use built-in '+(targets?'targets':'grids')+' '+icon('next',16),'text-btn')}</div>
+      <p class="t-small">${targets?'Only the target files for this round will pass this check.':'Already have the ZIP? Extract it and open the '+(round===1?'01-First-setup':'02-Rebuild')+' folder. Close and resume in this tab before reloading.'}</p>`;
+  }
+  function setup(){
+    return `<p>Give the trial a name. The <b>target</b> is a uniform surface photographed under each layout. The wavelength and units describe the fictional camera readings you will add later.</p>
+      <div class="t-reference"><div><b>Example settings</b><br>Synthetic exercise · Dark-corrected counts (DN) · 750 nm · Floor 0</div>
+      ${action('fill','Fill example settings','text-btn')}</div>
+      <form novalidate>${setupFields()}
+        <label class="check"><input name="seen" type="checkbox">I have already seen the target readings for this trial.</label>
+      </form>
+      <p class="t-small">Zero is for this exercise. Choose a signal floor appropriate to the instrument for real recordings.</p>`;
+  }
+  function predict(){
+    return `<p>Pick the dimmest region on each map. Purple means less light, yellow means more. The front is at the top. Each region represents an average.</p>
+      <div class="t-maps">${lesson.grids.map((g,i)=>`<div>
+        <h3>Layout ${letters[i]}<span data-pick="${letters[i]}"></span></h3>
+        <div class="surface" role="group" aria-label="Layout ${letters[i]}">
+        <canvas aria-hidden="true" width="600" height="400"></canvas>
+        ${g.values.map((v,j)=>action('region',`<span class="cell-tag">R${j+1}<small>${fmt(v,1)}</small></span>`,'cell',`data-k="${letters[i]}" data-idx="${j+1}" aria-label="Layout ${letters[i]}, R${j+1}, ${fmt(v,1)} arbitrary units" aria-pressed="false"`)).join('')}
+        </div></div>`).join('')}</div>
+      <div class="t-alt"><span>Compare the nine averages in arbitrary units (a.u.).</span>
+        ${action('values','Show values','text-btn','aria-pressed="false"')}</div>
+      <div class="t-vote"><strong>Which layout looks more even?</strong><div class="options">${['A','B','tie'].map(k=>action('even',label(k),'',`data-k="${k}" aria-pressed="false"`)).join('')}</div></div>
+      <p class="t-small" aria-live="polite" id="t-ready"></p>`;
+  }
+  function updatePredictions(){
+    const {A,B,even}=lesson.picks;
+    for(const k of letters){
+      const region=lesson.picks[k];
+      find('[data-pick="'+k+'"]').textContent=region?'R'+region+' selected':'Pick a region';
+    }
+    for(const b of all('[data-t=region],[data-t=even]')){
+      const {t,k,idx}=b.dataset;
+      b.setAttribute('aria-pressed',String(t==='region'?lesson.picks[k]===+idx:even===k));
+    }
+    find('[data-t=next]').disabled=!(A&&B&&even);
+    find('#t-ready').textContent=A&&B&&even?'All three choices are ready. Locking fixes them for this round.':'Choose one region in each layout and one uniformity option to unlock the next step.';
+  }
+  function coverage(){
+    return `<p>Match the camera view to the same nine physical regions. A mirror moves the weak corner even when every number in the file is correct.</p>
+      <div class="t-reference"><div><b>Both example recordings</b><br>Full 2D area · Front at top · 450 mm wide × 300 mm long · 100% valid</div>${action('fill','Fill example settings','text-btn')}</div>
+      <form novalidate>${targetFields(false)}
+       <label class="check"><input name="verified" type="checkbox">I checked both layouts against the example orientation, dimensions and coverage.</label></form>
+      <p class="t-small">For your own trial, verify the physical coverage, front marker, settings and processing against the acquisition log. A repeated line cannot stand in for the full area.</p>`;
+  }
+  // Reject valid but mismatched example files too. Matching by data lets
+  // players use files renamed by their browser or extracted from the ZIP.
+  async function checkFiles(targets){
+    const sample=example(), expected=targets?sample.targets:sample.plan.grids;
+    const chosen=letters.map(k=>find('[name=file'+k+']').files[0]);
+    const plan=lesson.plan;
+    return Promise.all(chosen.map(async(file,i)=>{
+      const name=expected[i].file;
+      if(!file)throw Error('Choose '+name+' for layout '+letters[i]+', or use the built-in pair.');
+      if(/\.zip$/i.test(file.name))throw Error('Unzip the archive first, then choose '+name+'.');
+      let parsed;
+      try{
+        const text=await readFile(file);
+        parsed=targets?loadTarget(plan,i,{...expected[i],area:'full',file:file.name,text}):grid(text,file.name);
+      }catch(err){throw Error('Choose '+name+' for layout '+letters[i]+'. '+err.message);}
+      const same=candidate=>candidate.values.every((v,j)=>v===parsed.values[j]);
+      if(same(expected[1-i]))throw Error('The file for layout '+letters[i]+' belongs to '+letters[1-i]+'. Choose '+name+' here.');
+      if(!same(expected[i])||(!targets&&['widthMm','lengthMm','camera','picture'].some(key=>expected[i][key]!==parsed[key]))){
+        throw Error('This file does not match '+rounds[sample.plan.demo-1]+'. Choose '+name+' for layout '+letters[i]+'. For your own data, exit and use Import trial.');
+      }
+      return parsed;
+    }));
+  }
+  function useFiles(data,targets){
+    if(targets)lesson.targets=data;
+    else lesson.grids=data;
+    go(step+1);
+  }
+  function fill(){
+    const f=find('form').elements;
+    if(step===2){
+      if(!f.name.value.trim())f.name.value='Practice '+number(lesson.round);
+      f.source.value='Synthetic exercise';f.unit.value='DN';f.band.value='750';f.floor.value='0';
+    }else{
+      for(const k of letters){
+        for(const [field,value] of Object.entries({area:'full',face:'front',w:450,h:300,valid:100}))f[field+k].value=value;
+      }
+      f.verified.checked=false;
+    }
+    find('.err').textContent='';
+  }
+  function checkSetup(){
+    const f=find('form').elements;
+    if(!f.name.value.trim())throw Error('Name this setup so you can recognise it later. Try “Practice 01”.');
+    if(f.source.value!=='Synthetic exercise')throw Error('Select Synthetic exercise. These readings were invented for practice.');
+    if(f.unit.value!=='DN')throw Error('Choose Dark-corrected counts (DN). These tables contain detector counts.');
+    if(f.band.valueAsNumber!==750)throw Error('Use 750 nm. That is the only wavelength in both target files.');
+    if(f.floor.valueAsNumber!==0)throw Error('Use a floor of 0 for these examples.');
+    lesson.plan=checkPlan({name:f.name.value.trim(),source:f.source.value,unit:f.unit.value,band:750,floor:0,
+      grids:lesson.grids,demo:0,note:'Interactive tutorial with synthetic practice files',seen:f.seen.checked});
+  }
+  function compare(){
+    const f=find('form').elements;
+    for(const k of letters){
+      const prefix='Layout '+k+' · ';
+      if(f['area'+k].value!=='full')throw Error(prefix+'Choose Full 2D area. The example covers all nine regions.');
+      if(f['face'+k].value!=='front')throw Error(prefix+'Select Front at top. The example has R1 at the front left.');
+      if(f['w'+k].valueAsNumber!==450||f['h'+k].valueAsNumber!==300)throw Error(prefix+'Use 450 mm width and 300 mm length to match the grids.');
+      if(f['valid'+k].valueAsNumber!==100)throw Error(prefix+'Enter 100% valid area. Both examples cover the entire footprint.');
+    }
+    if(!f.verified.checked)throw Error('Check the settings for both layouts, then tick the verification box.');
+    lesson.record={...lesson.lock,targets:lesson.targets,revealed:new Date().toISOString(),review:'Front at top, full example footprint'};
+    lesson.result=assess(lesson.record);
+  }
+
+  const feedback='<div class="t-feedback" role="status" aria-atomic="true"></div>';
+  const choice=(value,text)=>action('answer',text,'',`data-answer="${value}" aria-pressed="false"`);
+  function weakest(){
+    const a=lesson.result.rows[0], min=a.target.weak[0];
+    return `<p>Look for the <b>lowest regional mean</b> in the target table. The largest departure from the mean can also be a bright spot.</p>
+      <div class="t-reference"><div><b>Layout A · ${a.hit?'Match':'Miss'}</b><br>You picked R${lesson.picks.A}. The twin predicted ${ids(a.model.weak)}. The lowest target was R${min} at ${fmt(lesson.targets[0].values[min-1])} DN.</div></div>
+      <h3>Which region is weakest in target B?</h3>
+      <p class="t-small">Your prediction was R${lesson.picks.B}. Select the lowest reading in DN. The front is at the top.</p>
+      <div class="t-grid" role="group" aria-label="Layout B target in dark-corrected counts">${lesson.targets[1].values.map((v,i)=>choice('R'+(i+1),`<span>R${i+1}</span> <b>${fmt(v)}</b>`)).join('')}</div>
+      ${feedback}`;
+  }
+  function uniformity(){
+    const {rows}=lesson.result;
+    return `<p>The <b>sample coefficient of variation (CV)</b> is the sample standard deviation of the nine readings divided by their mean, expressed as a percentage. Lower CV means a more even spread.</p>
+      <table class="t-table"><thead><tr><th>Layout</th><th>Twin CV</th><th>Target CV</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><th>${label(r.k)}</th><td>${pc(r.model.cv)}</td><td>${pc(r.target.cv)}</td></tr>`).join('')}</tbody></table>
+      <p class="t-small">The twin uses arbitrary units and the targets use DN. CV lets you compare relative spread across these scales.</p>
+      <h3>Which target is more even?</h3>
+      <div class="options">${['A','B','tie'].map(k=>choice(k,label(k))).join('')}</div>${feedback}`;
+  }
+  function ranks(){
+    const {rho,model,target}=lesson.result.rows[1];
+    const bottom=s=>s.ranks.map((rank,i)=>({rank,i})).sort((a,b)=>a.rank-b.rank).slice(0,2).map(p=>'R'+(p.i+1));
+    return `<p><b>Spearman’s ρ</b> compares the order of the nine regions from dimmest to brightest. A value near +1 means similar ordering. A value near −1 means nearly reversed ordering.</p>
+      <div class="t-reference"><div><b>Layout B · ρ = ${fmt(rho,3)}</b><br>Twin, two dimmest regions &nbsp; ${bottom(model).join(' → ')}<br>Target, two dimmest regions &nbsp; ${bottom(target).join(' → ')}</div></div>
+      <h3>What does this result support?</h3>
+      <div class="t-options">${choice('units','The twin values can be used directly as camera counts.')}
+        ${choice('check','The overall order is similar. Check the weakest region separately.')}
+        ${choice('lamp','The lowest reading proves that a lamp has failed.')}</div>${feedback}`;
+  }
+  function answer(btn){
+    const value=btn.dataset.answer;
+    const {rows,answer,forecast}=lesson.result, {target,model,hit}=rows[1];
+    let right,explanation;
+    if(step===6){
+      const region=Number(value.slice(1)),v=lesson.targets[1].values[region-1];
+      right=target.weak.includes(region);
+      explanation=right?`${value} is lowest at ${fmt(v)} DN. Your prediction of R${lesson.picks.B} ${hit?'matched':'missed'} the target. The twin’s minimum was ${ids(model.weak)}.`:
+        `${value} reads ${fmt(v)} DN. Look for a smaller number across all three rows and try again.`;
+    }else if(step===7){
+      right=value===answer;
+      explanation=right?`${label(answer)} has the lower target CV. You picked ${label(lesson.picks.even)}. The twin favours ${label(forecast)}, so the twin and target ${forecast===answer?'agree':'disagree'} on uniformity. This comparison concerns spread alone. Check brightness separately.`:
+        'Compare just the two percentages in the Target CV column. Choose the smaller one. A tie requires equal CVs.';
+    }else{
+      right=value==='check';
+      explanation=right?`The twin’s minimum is ${ids(model.weak)} and the target’s is ${ids(target.weak)}. ${ids(model.weak)===ids(target.weak)?'They agree here, but even a high ρ can hide a swap at the bottom.':'Swapping the bottom two ranks changes the weak corner while leaving ρ close to +1.'} Check alignment and repeat the trial before drawing physical conclusions.`:
+        value==='units'?'Ranks describe ordering. Converting arbitrary units into detector counts would require a separate calibration. Try again.':
+        'A rank tells you where a reading falls in the order. The cause of a low reading requires separate evidence. Try again.';
+    }
+    for(const option of all('[data-t=answer]'))option.setAttribute('aria-pressed',String(option===btn));
+    lesson.answers[step]=right;
+    find('[data-t=next]').disabled=!right;
+    const note=find('.t-feedback');
+    note.classList.toggle('correct',right);
+    note.textContent=(right?'Correct. ':'Hint. ')+explanation;
+    note.scrollIntoView({block:'nearest'});
+  }
+  function summary(){
+    const {rows,score,total,answer,forecast}=lesson.result;
+    const results=rows.map(r=>['Weakest '+r.k,'R'+lesson.picks[r.k],ids(r.model.weak),ids(r.target.weak)]);
+    results.push(['More even',lesson.picks.even==='tie'?'Tie':lesson.picks.even,forecast,answer]);
+    return `<p>${esc(lesson.plan.name)} · Synthetic exercise · 750 nm</p>
+      <div class="t-score">${icon('tick',20)} ${score} of ${total} predictions matched the targets</div>
+      <table class="t-table"><thead><tr><th>Prediction</th><th>Your pick</th><th>Twin</th><th>Target</th></tr></thead>
+        <tbody>${results.map(([title,p,m,t])=>`<tr><th>${title}</th><td>${p}</td><td>${m}</td><td>${t}</td></tr>`).join('')}</tbody></table>
+      <p class="t-small">You passed all three result checks. The score reflects your original predictions. This practice round stays out of your logbook.</p>
+      <details class="t-review"><summary>Review the full game results</summary><div class="plates">${rows.map((r,i)=>compCard(r,i,lesson.record)).join('')}</div></details>
+      <h3>Try another trial</h3>
+      <p>To keep a copy, save the comparison CSV before leaving. For independent practice, use <b>Import trial</b> with both chamber grids. Lock your predictions, then add the matching target files.</p>
+      <div class="t-actions">${action('export',icon('down',17)+'Save comparison CSV')}${action('again',icon('redo',17)+'Try '+rounds[2-lesson.round])}</div>`;
+  }
+  async function advance(){
+    const next=find('[data-t=next]'),rev=revision;
+    if(!next||next.disabled)return;
+    try{
+      if(step===1||step===4){
+        next.disabled=true;
+        const targets=step===4;
+        const data=await checkFiles(targets);
+        if(revision===rev)useFiles(data,targets);
+        return;
+      }
+      if(step===2)checkSetup();
+      if(step===3)lesson.lock={version:1,id:'tutorial-'+Date.now().toString(36),created:new Date().toISOString(),
+        plan:lesson.plan,picks:{...lesson.picks},targets:null,revealed:null};
+      if(step===5)compare();
+      go(step+1);
+    }catch(error){
+      if(revision===rev){
+        const err=find('.err');
+        err.textContent=error.message;
+        err.scrollIntoView({block:'nearest'});
+      }
+    }finally{
+      if(next.disabled)next.disabled=false;
+    }
+  }
+  dialog.addEventListener('submit',e=>{e.preventDefault();advance();});
+  dialog.addEventListener('input',e=>{
+    revision++;
+    find('.err').textContent='';
+    if(step===5&&e.target.name!=='verified')find('[name=verified]').checked=false;
+  });
+  dialog.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-t]');
+    if(!button||button.disabled)return;
+    const {t,k,round,idx}=button.dataset;
+    switch(t){
+      case 'close':close();break;
+      case 'finish':close(true);break;
+      case 'round':if(+round!==lesson.round)start(+round);break;
+      case 'again':start(3-lesson.round);break;
+      case 'restart':
+        if(confirm('Restart this practice round? This clears your tutorial choices and leaves the main game unchanged.'))start(lesson.round);
+        break;
+      case 'back':go(step-1);break;
+      case 'next':advance();break;
+      case 'builtin':useFiles(step===1?example().plan.grids:example().targets,step===4);break;
+      case 'fill':fill();break;
+      case 'region':lesson.picks[k]=+idx;updatePredictions();break;
+      case 'even':lesson.picks.even=k;updatePredictions();break;
+      case 'values':
+        lesson.values=!lesson.values;
+        button.textContent=lesson.values?'Hide values':'Show values';
+        button.setAttribute('aria-pressed',String(lesson.values));
+        find('.t-maps').classList.toggle('values',lesson.values);
+        break;
+      case 'answer':answer(button);break;
+      case 'export':download('SoilRob-'+lesson.record.id+'.csv',csv(lesson.record),'text/csv;charset=utf-8');break;
+    }
+  });
+  return {open};
+}
+
 (function(){
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1054,6 +1502,7 @@ function popup(heading,body,wide=false){
 }
 function openHelp(){
   popup('How to play',`<div class="copy">
+    <button class="tutorial-invite" data-act="tutorial" aria-haspopup="dialog">${icon('learn',22)}<span>Interactive tutorial<small>Import example CSVs and read your results</small></span>${icon('next')}</button>
     <h3>Practice downloads</h3>
     ${$('.topline .downloads').outerHTML}
     <p><b>Practise an import.</b> Unzip Example CSVs and pick one round. In Import trial, expand Download example grids for settings and individual files. Keep the target files closed until you lock your predictions.</p>
@@ -1180,8 +1629,9 @@ function mini(values,s,head,unit){
 function verdict(hit){
   return `<span class="verdict ${hit===null?'skip':hit?'hit':'miss'}">${hit===null?'Unscored':hit?icon('tick',15)+' Match':icon('close',15)+' Miss'}</span>`;
 }
-function compCard(row,i){
-  const {k,model:m,target:t,hit,rho}=row, g=plan.grids[i],s=current.targets[i];
+function compCard(row,i,record){
+  const {plan,picks,targets}=record;
+  const {k,model:m,target:t,hit,rho}=row, g=plan.grids[i],s=targets[i];
   const metrics=[
     ['Weakest',ids(m.weak),ids(t.weak)],
     ['Mean',fmt(m.mean),fmt(t.mean)],
@@ -1217,7 +1667,7 @@ function results(){
     <section class="outcome"><div><h2>More uniform layout</h2>${verdict(evenHit)}</div>
     <div class="choices"><span>Your pick <b>${label(picks.even)}</b></span><span>Twin <b>${label(forecast)}</b></span><span>Target <b>${label(answer)}</b></span></div></section>
     <p class="lesson">${icon('lamp',18)}<span>${lesson}</span></p>
-    <div class="plates">${rows.map(compCard).join('')}</div>
+    <div class="plates">${rows.map((row,i)=>compCard(row,i,current)).join('')}</div>
     <div class="legendrow resultskey">${legend()}<span>Outlined cells have the lowest mean. Front edge at top.</span></div>
     <div class="note"><span>${icon('info',16)} Twin light is modelled in arbitrary units. Compare relative patterns across maps.</span><button class="text-btn" data-act="methods">Scoring method ${icon('next',14)}</button></div>
     <div class="actions bottom"><button class="outline" data-act="json">${icon('down',17)} Download record</button><button class="outline" data-act="${plan.demo?'practice':'import'}" data-n="${plan.demo}">${icon(plan.demo?'redo':'upload',17)} ${plan.demo?'Play again':'Import another trial'}</button></div>`;
@@ -1270,21 +1720,34 @@ function practiceTargets(){
     <p>For both fictional targets, choose <b>Full 2D area</b> and <b>Front at top</b>. Enter <b>450 mm</b> width, <b>300 mm</b> length and <b>100%</b> valid footprint.</p>
   </details>`;
 }
-function startImport(){
-  popup('Import a trial',`<form id="newplan">
-    <p>First, choose two FarmDroid chamber <b>soil grid</b> CSVs. Save the uniform-target readings for after you lock your predictions.</p>
-    ${practiceGrids()}
-    <div class="duo">${fileField('A','Chamber grid')+fileField('B','Chamber grid')}</div>
-    <label>Setup name<input required maxlength="80" name="name" placeholder="e.g. Bench 03 · second assembly" autocomplete="off"></label>
+function setupFields(){
+  return `<label>Setup name<input required maxlength="80" name="name" placeholder="e.g. Bench 03 · second assembly" autocomplete="off"></label>
     <div class="duo">
     <label>Target source<select name="source" required><option value="">Select source</option><option>Laboratory recording</option><option>Synthetic exercise</option></select></label>
     <label>Target product<select name="unit" required><option value="">Select product</option><option value="DN">Dark-corrected counts (DN)</option><option value="ratio">Calibrated reflectance (ratio)</option></select></label>
     <label>Target band (nm)<input type="number" step="any" min="0.000001" required name="band" placeholder="e.g. 750"></label>
     <label>Mean signal floor (target units)<input type="number" step="any" min="0" required name="floor" value="0"></label>
-    </div><p class="fine">Enter a justified floor for real readings. Zero keeps only the numerical safeguard of 10⁻⁹. The model has no spectral band.</p>
+    </div>`;
+}
+function startImport(){
+  popup('Import a trial',`<form id="newplan">
+    <p>First, choose two FarmDroid chamber <b>soil grid</b> CSVs. Save the uniform-target readings for after you lock your predictions.</p>
+    <button type="button" class="tutorial-invite compact" data-act="tutorial" aria-haspopup="dialog">${icon('learn')}Practise with the tutorial ${icon('next',16)}</button>
+    ${practiceGrids()}
+    <div class="duo">${fileField('A','Chamber grid')+fileField('B','Chamber grid')}</div>
+    ${setupFields()}<p class="fine">Enter a justified floor for real readings. Zero keeps only the numerical safeguard of 10⁻⁹. The model has no spectral band.</p>
     <label>Setup and comparison notes<textarea maxlength="700" name="note" rows="2" placeholder="Lamp positions, exposure, target ID, rebuild ID and reference procedure"></textarea></label>
     <label class="check"><input type="checkbox" name="seen">I have already seen the target readings for this trial.</label>
     ${formfoot('Open light maps')}</form>`,true);
+}
+function targetFields(withFiles=true){
+  return `<div class="duo">${letters.map(k=>`<fieldset><legend>Layout ${k}</legend>${withFiles?fileField(k,'Target CSV'):''}
+    <label>Recording type<select required name="area${k}"><option value="">Choose coverage</option><option value="full">Full 2D area</option><option value="line">Repeated stationary line</option><option value="other">Partial or unknown area</option></select></label>
+    <label>File orientation<select required name="face${k}"><option value="">Choose orientation</option>${Object.entries(attrs).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
+    <div class="duo"><label>Width (mm)<input type="number" step="any" name="w${k}" required min="0"></label>
+    <label>Length (mm)<input type="number" step="any" name="h${k}" required min="0"></label></div>
+    <label>Valid footprint (%)<input type="number" step="any" name="valid${k}" required min="0" max="100"></label>
+  </fieldset>`).join('')}</div>`;
 }
 function targetForm(){
   const g=plan.grids[0];
@@ -1292,13 +1755,7 @@ function targetForm(){
   <p>Use Experiment Manager tables with <b>nm,R1,R2,R3,R4,R5,R6,R7,R8,R9</b>. Both files must include ${plan.band} nm. Enter the physical details from each acquisition log.</p>
   <p class="hint">${esc(plan.name)} · ${esc(plan.source)} · ${esc(plan.unit)}<br>Expected footprint ${fmt(g.widthMm)} × ${fmt(g.lengthMm)} mm · Front up, R1 at front left</p>
   ${practiceTargets()}
-  <div class="duo">${letters.map(k=>`<fieldset><legend>Layout ${k}</legend>${fileField(k,'Target CSV')}
-    <label>Recording type<select required name="area${k}"><option value="">Choose coverage</option><option value="full">Full 2D area</option><option value="line">Repeated stationary line</option><option value="other">Partial or unknown area</option></select></label>
-    <label>File orientation<select required name="face${k}"><option value="">Choose orientation</option>${Object.entries(attrs).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
-    <div class="duo"><label>Width (mm)<input type="number" step="any" name="w${k}" required min="0"></label>
-    <label>Length (mm)<input type="number" step="any" name="h${k}" required min="0"></label></div>
-    <label>Valid footprint (%)<input type="number" step="any" name="valid${k}" required min="0" max="100"></label>
-  </fieldset>`).join('')}</div>
+  ${targetFields()}
   <p class="fine">Use full coverage after excluding invalid cells. Choose the file’s orientation relative to the front-up model. A 180° rotation puts R1 at the rear right. A left-to-right mirror puts it at the front right.</p>
   <label>Evidence or acquisition notes<input name="review" maxlength="700" placeholder="e.g. Target X, registration check and lamp log"></label>
   <label class="check"><input type="checkbox" name="verified" required>I verified the same uniform target, centre, physical regions, full valid area and comparable settings. I checked the band, units and processing history.</label>
@@ -1344,10 +1801,12 @@ modal.addEventListener('submit',async e=>{
     err.textContent=ex.message;err.scrollIntoView({block:'nearest'});
   }finally{button.disabled=false;}
 });
+const tutorial=createTutorial({setupFields,targetFields,fileField,readFile,esc,fmt,pc,label,ids,download,compCard});
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-act]');if(!btn||btn.disabled)return;
   const {act,i,n}=btn.dataset;
   switch(act){
+    case 'tutorial':tutorial.open();break;
     case 'region':case 'even':pick(btn);break;
     case 'practice':
       if(page==='play' && plan.demo===+n)return;
@@ -1386,6 +1845,9 @@ document.addEventListener('click',e=>{
 });
 $$('i[data-icon]').forEach(x=>x.outerHTML=icon(x.dataset.icon));
 practice(1);render();
+function openLinkedTutorial(){if(location.hash==='#tutorial')tutorial.open();}
+window.addEventListener('hashchange',openLinkedTutorial);
+openLinkedTutorial();
 })();
 </script>
 </body></html>

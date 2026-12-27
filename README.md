@@ -9,6 +9,14 @@ Which part of the target will the camera see as dimmest? Compare two simulated l
 3. Choose **Lock predictions**, then **Reveal results**. Open **Regional ranks** to explore the differences.
 4. Choose **Try the rebuild** to test a different arrangement.
 
+## Interactive tutorial
+
+[**Start the eight-step tutorial →**](https://konlavachmengsuwan.github.io/soilrob-weak-corner/#tutorial) or choose **Tutorial** in the game. Try **First setup** and then **Rebuild**. Download and import each pair of example CSVs, or use the built-in copies.
+
+Make your predictions, check the camera footprint and interpret your own results. Three questions with hints cover the weakest region, uniformity and Spearman’s rank correlation. You can retry a question without changing your prediction score.
+
+Close the tutorial to pause it. Choose **Tutorial** again in the same tab before reloading to resume. Practice leaves your current game and logbook unchanged. To keep your results, choose **Save comparison CSV** before finishing.
+
 ## Practise importing a trial
 
 [**Download the example CSVs (ZIP)**](https://konlavachmengsuwan.github.io/soilrob-weak-corner/examples/SoilRob-example-CSVs.zip) or choose **Example CSVs** in the game. Unzip the file and open `START-HERE.txt` for instructions. The two folders each contain two simulated chamber grids and two fictional camera tables.

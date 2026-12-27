@@ -196,6 +196,14 @@ dialog::backdrop{background:#010809bd;backdrop-filter:blur(4px)}
 dialog .actions{margin-top:22px}
 .rig{display:block;width:100%;border-radius:10px;margin-bottom:12px}
 form>label,form>.duo,form>.hint{margin-top:16px}
+.practice-files{border:1px solid #335451;background:#122625;border-radius:12px;padding:0 15px}
+.practice-files summary{padding:12px 0;font-weight:620}
+.practice-files summary:focus-visible{outline-offset:0}
+.practice-files p{margin:0 0 12px;color:#c5d9d7;font-size:13px}
+.practice-files b{color:var(--white)}
+.practice-row{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;align-items:center;gap:8px;margin-bottom:10px}
+.practice-row a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;color:var(--cyan);font-weight:550;background:#1a3534;border:1px solid #3b605f;border-radius:8px;text-decoration:none}
+.practice-row a:hover,.practice-row a:focus-visible{color:var(--white);border-color:var(--cyan)}
 form .duo{gap:14px}
 label,legend{font-size:13px;font-weight:580;display:block;color:#e4edec;min-width:0}
 input,select,textarea{display:block;min-width:0;width:100%;max-width:100%;padding:10px;border:1px solid #415257;background:#0e1719;border-radius:8px;margin-top:6px;min-height:40px;font-size:13px;font-weight:450}
@@ -225,8 +233,9 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .decision{padding:16px 21px}
  .note{margin-top:12px}
 }
-@media(max-width:1090px){
+@media(max-width:1200px){
  .topline{gap:28px}.tools,nav{gap:18px}
+ .topline>.downloads{gap:16px}
 }
 @media(max-width:1010px){
  main{width:93%}.decision{gap:12px;padding:18px}
@@ -235,7 +244,7 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  .plates{gap:14px}.plate{padding:0 12px}.result{padding-bottom:14px}
  .tile{font-size:11px}.result .duo{gap:9px}
 }
-@media(max-width:975px){
+@media(max-width:1120px){
  .topline{display:grid;grid-template-columns:1fr auto;height:auto;gap:2px 18px;padding-top:10px;justify-items:start}
  .tools{grid-area:1/2;justify-self:end}
  nav{grid-area:2/1;height:44px}
@@ -302,12 +311,19 @@ fieldset>label+label,fieldset>.duo,fieldset>.duo+label{margin-top:12px}
  input,textarea,select{font-size:16px}
  .copy .duo{font-size:12px}
 }
-@media(max-width:570px){
+@media(max-width:710px){
  nav{grid-column:1/-1}
  .topline>.downloads{grid-area:3/1/4/-1;width:100%;justify-content:space-between;gap:4px;border-top:1px solid var(--line)}
- .topline>.downloads a{flex:1;min-height:44px}
+ .topline>.downloads a{flex:1;min-height:44px;padding:4px}
  .topline>.downloads a+a{position:relative}
  .topline>.downloads a+a:before{content:'';position:absolute;left:0;height:18px;border-left:1px solid var(--line)}
+}
+@media(max-width:520px){
+ .topline>.downloads a{flex-direction:column;gap:2px;min-height:52px;font-size:12px;padding:3px 0}
+ .practice-files{padding:0 10px}
+ .practice-row{grid-template-columns:1fr 1fr}
+ .practice-row b{grid-column:1/-1}
+ .practice-row a{font-size:12px;min-height:44px;gap:4px}
 }
 @media(max-width:410px){
  .result .duo{grid-template-columns:1fr}
@@ -523,9 +539,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <path d="m18 7 6 3.2-6 3.2-6-3.2z" fill="#121d1f"/>
     </svg>SoilRob</button>
   <nav aria-label="Main"><button data-act="home"><i data-icon="cross"></i>Challenge</button><button data-act="log"><i data-icon="book"></i>Logbook<span id="count"></span></button></nav>
-  <div class="downloads" role="group" aria-label="PDF downloads">
+  <div class="downloads" role="group" aria-label="Practice downloads">
     <a href="./output/pdf/SoilRob-Guidebook.pdf" download="SoilRob-Guidebook.pdf" target="_blank" rel="noopener" aria-label="Download guidebook (PDF, 10 pages)" title="Download the illustrated guidebook (PDF, 10 pages)"><i data-icon="down"></i>Guidebook</a>
     <a href="./output/pdf/Trial-worksheet.pdf" download="Trial-worksheet.pdf" target="_blank" rel="noopener" aria-label="Download trial worksheet (fillable PDF)" title="Download the fillable trial worksheet (PDF)"><i data-icon="down"></i>Trial worksheet</a>
+    <a href="./examples/SoilRob-example-CSVs.zip" download="SoilRob-example-CSVs.zip" aria-label="Download example CSVs (ZIP, two practice trials)" title="Download all eight example CSVs in one ZIP"><i data-icon="down"></i>Example CSVs</a>
   </div>
   <div class="tools"><button data-act="help" aria-label="How to play" class="help"><i data-icon="help"></i><span>How to play</span></button><button class="outline" data-act="import" aria-label="Import trial"><i data-icon="upload"></i>Import trial</button></div>
 </div></header>
@@ -1037,8 +1054,9 @@ function popup(heading,body,wide=false){
 }
 function openHelp(){
   popup('How to play',`<div class="copy">
-    <h3>Download PDFs</h3>
+    <h3>Practice downloads</h3>
     ${$('.topline .downloads').outerHTML}
+    <p><b>Practise an import.</b> Unzip Example CSVs and pick one round. In Import trial, expand Download example grids for settings and individual files. Keep the target files closed until you lock your predictions.</p>
     <p>Use a FarmDroid light map to predict the response of a uniform target under two lamp layouts.</p>
     <ol><li><b>Pick one region per map.</b> Aim for the lowest average response. Purple means dimmer than the layout mean. A single dark pixel can be misleading. Switch on values to see the model’s regional means.</li>
     <li><b>Choose the more even layout.</b> A lower sample coefficient of variation (CV) means a more even pattern across the nine regions. Choose Tie for equal CVs.</li>
@@ -1224,9 +1242,38 @@ function fileField(k,title){
 function formfoot(btn){
   return `<div class="err" role="alert"></div><div class="actions"><button type="button" class="outline" data-act="close">Cancel</button><button class="primary" type="submit">${btn} ${icon('arrow',17)}</button></div>`;
 }
+function practiceRow(example,targets=false){
+  const files=targets?example.targets:example.plan.grids;
+  const round=example.plan.demo===1?'01 · First setup':'02 · Rebuild';
+  return `<div class="practice-row"><b>${round}</b>${files.map(({file})=>
+    `<a href="./examples/${encodeURIComponent(file)}" download="${esc(file)}" aria-label="Download ${esc(file)}">${icon('down',15)}${esc(file)}</a>`
+  ).join('')}</div>`;
+}
+function practiceGrids(){
+  return `<details class="practice-files"><summary>Download example grids (CSV)</summary>
+    <p>Choose one row. Download both grids and select them in the matching A and B fields below.</p>
+    ${DEMO.map(example=>practiceRow(example)).join('')}
+    <p>Give the trial a name. Choose <b>Synthetic exercise</b> and <b>Dark-corrected counts (DN)</b>. Set the band to <b>750 nm</b> and the floor to <b>0</b>. Matching target files are available after you lock your predictions.</p>
+  </details>`;
+}
+function practiceTargets(){
+  if(plan.source!=='Synthetic exercise'||plan.band!==750||plan.unit!=='DN')return '';
+  // Match the actual maps, including when a browser renames a repeat download.
+  const example=DEMO.find(({plan:demo})=>demo.grids.every((g,i)=>{
+    const trial=plan.grids[i];
+    return trial.camera===g.camera&&trial.widthMm===g.widthMm&&trial.lengthMm===g.lengthMm&&
+      g.values.every((v,j)=>v===trial.values[j]);
+  }));
+  if(!example)return '';
+  return `<details class="practice-files" open><summary>Download example targets (CSV)</summary>
+    ${practiceRow(example,true)}
+    <p>For both fictional targets, choose <b>Full 2D area</b> and <b>Front at top</b>. Enter <b>450 mm</b> width, <b>300 mm</b> length and <b>100%</b> valid footprint.</p>
+  </details>`;
+}
 function startImport(){
   popup('Import a trial',`<form id="newplan">
     <p>First, choose two FarmDroid chamber <b>soil grid</b> CSVs. Save the uniform-target readings for after you lock your predictions.</p>
+    ${practiceGrids()}
     <div class="duo">${fileField('A','Chamber grid')+fileField('B','Chamber grid')}</div>
     <label>Setup name<input required maxlength="80" name="name" placeholder="e.g. Bench 03 · second assembly" autocomplete="off"></label>
     <div class="duo">
@@ -1244,6 +1291,7 @@ function targetForm(){
   popup('Add target readings',`<form id="targets">
   <p>Use Experiment Manager tables with <b>nm,R1,R2,R3,R4,R5,R6,R7,R8,R9</b>. Both files must include ${plan.band} nm. Enter the physical details from each acquisition log.</p>
   <p class="hint">${esc(plan.name)} · ${esc(plan.source)} · ${esc(plan.unit)}<br>Expected footprint ${fmt(g.widthMm)} × ${fmt(g.lengthMm)} mm · Front up, R1 at front left</p>
+  ${practiceTargets()}
   <div class="duo">${letters.map(k=>`<fieldset><legend>Layout ${k}</legend>${fileField(k,'Target CSV')}
     <label>Recording type<select required name="area${k}"><option value="">Choose coverage</option><option value="full">Full 2D area</option><option value="line">Repeated stationary line</option><option value="other">Partial or unknown area</option></select></label>
     <label>File orientation<select required name="face${k}"><option value="">Choose orientation</option>${Object.entries(attrs).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
